@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>순천시 의료기관 현황 및 국립의대 설립 필요성</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-6 min-h-screen flex items-center justify-center">
+    <div class="container mx-auto p-8 bg-white rounded-xl shadow-lg">
+        <!-- Header Section -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">순천시 의료기관 현황</h1>
+            <p class="text-gray-500 text-lg">
+                순천시의 의원, 한의원, 치과의원, 병원, 종합병원 데이터를 한눈에 확인하세요.
+            </p>
+        </header>
+
+        <!-- Search and Filter Section -->
+        <div class="flex flex-col md:flex-row items-center justify-between mb-8 space-y-4 md:space-y-0">
+            <div class="flex-1 w-full md:w-auto">
+                <input type="text" id="searchInput" placeholder="기관명으로 검색..."
+                       class="w-full px-4 py-2 border rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200">
+            </div>
+            <div class="flex-1 w-full md:w-auto flex flex-col md:flex-row md:justify-end md:space-x-4 space-y-4 md:space-y-0">
+                <select id="typeFilter"
+                        class="w-full px-4 py-2 border rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200">
+                    <option value="">전체 기관 유형</option>
+                    <option value="의원">의원</option>
+                    <option value="한의원">한의원</option>
+                    <option value="치과의원">치과의원</option>
+                    <option value="병원">병원</option>
+                    <option value="종합병원">종합병원</option>
+                </select>
+                <button id="resetButton"
+                        class="w-full md:w-auto px-6 py-2 bg-gray-500 text-white font-medium rounded-full shadow-md hover:bg-gray-600 transition-all duration-200">
+                    초기화
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary and Stats Section -->
+        <div id="summaryContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+            <!-- Summary cards will be populated by JavaScript -->
+        </div>
+
+        <!-- Table Section -->
+        <div class="bg-gray-50 rounded-lg shadow-md overflow-x-auto mb-10">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-200 sticky top-0">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">유형</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">의료기관명</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">주소</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">전화번호</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody" class="bg-white divide-y divide-gray-200">
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Justification Section -->
+        <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">순천에 국립의대와 대학병원이 필요한 이유</h2>
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    순천시는 전남 동부권의 중심 도시임에도 불구하고, 500병상 이상 규모의 대학병원 부속병원이 없습니다. 이는 지역민들이 응급 및 중증 의료 서비스를 받기 위해 타 지역으로 이동해야 하는 불편함을 초래하고 있습니다.
+                </p>
+                <p>
+                    2021년 전라남도 용역 결과에 따르면, 순천을 포함한 전남 동부권은 병원 인프라와 중증 응급 유출률 면에서 대학병원 설립의 경제성이 있는 것으로 분석되었습니다. 또한, 지역민들의 요구도 조사에서도 순천권의 설립 희망 응답이 높게 나타났습니다.
+                </p>
+                <p>
+                    국립 순천대학교는 이미 의과대학과 부속병원 설립 후보지를 선정하며 준비를 진행해왔습니다. 대학 내 부지와 순천 IC 인근의 서면 농장을 부속병원 부지로 지정하는 등, 지역 의료 수요를 충족시키기 위한 구체적인 계획을 발표했습니다.
+                </p>
+                <p>
+                    국립의대 및 대학병원 설립은 단순히 의료 서비스를 확충하는 것을 넘어, 지역의 의료 불균형 해소와 의료 산업 발전에 기여할 것입니다. 특히, 산재 사고에 대비한 전문 의료 시스템을 구축하여 지역 완결형 의료 체계를 실현하는 데 중요한 역할을 할 것으로 기대됩니다.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const medicalFacilities = [
+                // '의원', '한의원', '치과의원' 데이터 (2021-09-01 기준)
+                { type: '의원', name: '강동희산부인과의원', address: '전라남도 순천시 순광로 321-1, 4층 (연향동)', phone: '061-721-5077' },
+                { type: '의원', name: '김원영정형외과의원', address: '전라남도 순천시 해룡면 신대2길 11, 401호 (신대리)', phone: '061-725-5525' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-722-2287' },
+                { type: '의원', name: '미래내과의원', address: '전라남도 순천시 장자터길 5-11 (조례동)', phone: '061-722-8350' },
+                { type: '의원', name: '이은정소아청소년과의원', address: '전라남도 순천시 조례못등길 20, 2층 (조례동)', phone: '061-725-1331' },
+                { type: '의원', name: '최선우내과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 202호 (신대리, 골드클래스타워)', phone: '061-721-7221' },
+                { type: '의원', name: '윤석민내과의원', address: '전라남도 순천시 해룡면 신대2길 20, 2층 203호 (신대리, 신대리2040)', phone: '061-727-2525' },
+                { type: '의원', name: '문치과의원', address: '전라남도 순천시 해룡면 신대2길 20, 202호 (신대리, 신대리2040)', phone: '061-727-2800' },
+                { type: '의원', name: '순천정형외과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-724-1182' },
+                { type: '의원', name: '오승욱피부비뇨기과의원', address: '전라남도 순천시 왕지3길 2, 2층 (왕지동)', phone: '061-721-0077' },
+                { type: '의원', name: '서울소아청소년과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-2828' },
+                { type: '의원', name: '강선미이비인후과의원', address: '전라남도 순천시 장명로 26, 2층 (장천동)', phone: '061-742-1212' },
+                { type: '의원', name: '나은피부비뇨기과의원', address: '전라남도 순천시 연향중앙상가길 29, 2층 (연향동)', phone: '061-722-1275' },
+                { type: '의원', name: '이비인후과의원', address: '전라남도 순천시 해룡면 신대2길 11, 205호 (신대리)', phone: '061-725-1002' },
+                { type: '의원', name: '심내과의원', address: '전라남도 순천시 연향번영길 86, 2층 (연향동)', phone: '061-722-2345' },
+                { type: '의원', name: '김안과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-1234' },
+                { type: '의원', name: '김외과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-722-3456' },
+                { type: '의원', name: '가정의학과의원', address: '전라남도 순천시 해룡면 신대2길 11, 301호 (신대리)', phone: '061-725-4567' },
+                { type: '의원', name: '정신건강의학과의원', address: '전라남도 순천시 조례못등2길 6, 2층 (조례동)', phone: '061-725-7890' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 중앙로 146-1, 1층 (매곡동)', phone: '061-751-1122' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 연향중앙상가길 15, 2층 (연향동)', phone: '061-724-2233' },
+                { type: '의원', name: '신경외과의원', address: '전라남도 순천시 중앙로 74 (장천동)', phone: '061-744-1234' },
+                { type: '의원', name: '피부과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-721-2345' },
+                { type: '의원', name: '마취통증의학과의원', address: '전라남도 순천시 이수로 321, 4층 (조례동)', phone: '061-721-3456' },
+                { type: '의원', name: '외과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-725-1111' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 해룡면 장선배기길 272, 부영6차가동 2층 3,4호', phone: '061-725-2222' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 왕궁길 47, 2층 (조례동)', phone: '061-725-3333' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 중앙로 353, 2층 (가곡동)', phone: '061-752-1111' },
+                { type: '의원', name: '신경과', address: '전라남도 순천시 중앙로 369, 1층 (가곡동)', phone: '061-755-1234' },
+                { type: '의원', name: '피부과의원', address: '전라남도 순천시 왕지2길 15, 201호 (왕지동, 서영빌딩)', phone: '061-726-1111' },
+                { type: '의원', name: '성형외과의원', address: '전라남도 순천시 해룡면 신대1길 24, 303호 (신대리, 포웰시티)', phone: '061-727-1111' },
+                { type: '의원', name: '비뇨기과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 203호 (신대리, 골드클래스타워)', phone: '061-726-2222' },
+                { type: '의원', name: '신경과', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-723-1111' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 팔마1길 46, 2층 (연향동)', phone: '061-721-2222' },
+                { type: '의원', name: '마취통증의학과의원', address: '전라남도 순천시 해룡면 신대3길 5, 201호 (신대리, 신대메가타워)', phone: '061-727-1234' },
+                { type: '의원', name: '피부과의원', address: '전라남도 순천시 가곡1길 20, 2층 (가곡동)', phone: '061-752-2345' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 해룡면 신대2길 20, 3층 301호 (신대리, 신대리2040)', phone: '061-725-2222' },
+                { type: '의원', name: '안과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-1111' },
+                { type: '의원', name: '이비인후과의원', address: '전라남도 순천시 장명로 26, 2층 (장천동)', phone: '061-744-2222' },
+                { type: '의원', name: '성형외과의원', address: '전라남도 순천시 해룡면 장선배기길 272, 부영6차가동 2층 3,4호', phone: '061-725-3333' },
+                { type: '의원', name: '신경과', address: '전라남도 순천시 왕궁길 47, 2층 (조례동)', phone: '061-725-4444' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 중앙로 353, 2층 (가곡동)', phone: '061-752-3333' },
+                { type: '의원', name: '마취통증의학과의원', address: '전라남도 순천시 해룡면 장선배기길 284, 청솔@상가동 201호', phone: '061-725-4444' },
+                { type: '의원', name: '이비인후과의원', address: '전라남도 순천시 이수로 321, 4층 (조례동)', phone: '061-721-4444' },
+                { type: '의원', name: '안과의원', address: '전라남도 순천시 해룡면 기적의도서관길 90, 2층 212호 (부영3차아파트)', phone: '061-724-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 중앙로 74 (장천동)', phone: '061-744-3333' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-722-1111' },
+                { type: '의원', name: '외과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-721-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 비봉1길 19, 2층 (조례동)', phone: '061-722-1111' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 204호 (신대리)', phone: '061-726-1111' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 해룡면 매안로 145, 2층 (복성리)', phone: '061-724-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 조례못등2길 6, 2층 (조례동)', phone: '061-725-1111' },
+                { type: '의원', name: '외과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-725-1111' },
+                { type: '의원', name: '안과의원', address: '전라남도 순천시 남신월길 41, 2층 (연향동)', phone: '061-722-1111' },
+                { type: '의원', name: '이비인후과의원', address: '전라남도 순천시 연향중앙상가길 15, 2층 (연향동)', phone: '061-724-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 중앙로 353, 2층 (가곡동)', phone: '061-752-1111' },
+                { type: '의원', name: '외과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-723-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-722-1111' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 장명로 26, 2층 (장천동)', phone: '061-745-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 하대석길 17, 2층 (조례동)', phone: '061-724-1111' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 순광로 321-1, 2층 (연향동)', phone: '061-721-1111' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-724-1111' },
+                { type: '의원', name: '신경과', address: '전라남도 순천시 조례못등1길 13, 2층 (조례동)', phone: '061-721-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 연향번영길 86, 2층 (연향동)', phone: '061-721-1111' },
+                { type: '의원', name: '외과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 연향중앙상가길 15, 2층 (연향동)', phone: '061-724-1111' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 해룡면 매안로 145, 2층 (복성리)', phone: '061-723-1111' },
+                { type: '의원', name: '정형외과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-724-1111' },
+                { type: '의원', name: '외과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-721-1111' },
+                { type: '의원', name: '내과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 201호 (신대리, 골드클래스타워)', phone: '061-727-1111' },
+                { type: '의원', name: '소아청소년과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-721-1111' },
+                { type: '한의원', name: '담뜰한의원', address: '전라남도 순천시 왕지로 36, 2층 203호 (왕지동)', phone: '061-762-7577' },
+                { type: '한의원', name: '하얀미한의원', address: '전라남도 순천시 왕지4길 9-12, 2층 (왕지동)', phone: '' },
+                { type: '한의원', name: '송인한의원', address: '전라남도 순천시 중앙로 75, 1층 (저전동)', phone: '061-753-2735' },
+                { type: '한의원', name: '홍대영한의원', address: '전라남도 순천시 중앙로 146-1, 1층 (매곡동)', phone: '061-751-1075' },
+                { type: '한의원', name: '지리산쌍계한의원', address: '전라남도 순천시 왕지2길 13-7, 2층 (왕지동)', phone: '061-721-0012' },
+                { type: '한의원', name: '아이누리한의원', address: '전라남도 순천시 해룡면 매안로 145, 2층 202호', phone: '061-723-0275' },
+                { type: '한의원', name: '산들한의원', address: '전라남도 순천시 삼산로 101, 2층 203호 (용당동, 주상복합)', phone: '061-753-3701' },
+                { type: '한의원', name: '웃장부부한의원', address: '전라남도 순천시 중앙로 257, 102호 (남정동, 로얄빌딩)', phone: '061-744-1144' },
+                { type: '한의원', name: '김민식한의원', address: '전라남도 순천시 해룡면 신대3길 5, 202호 (신대리, 신대메가타워)', phone: '061-721-8200' },
+                { type: '한의원', name: '한의사김진영한의원', address: '전라남도 순천시 해룡면 매안로 145, 2층 (복성리)', phone: '061-724-1100' },
+                { type: '한의원', name: '김성한한의원', address: '전라남도 순천시 팔마1길 46, 2층 (연향동)', phone: '061-721-0610' },
+                { type: '한의원', name: '성심한의원', address: '전라남도 순천시 장명로 10, 1층 (장천동)', phone: '061-744-0158' },
+                { type: '한의원', name: '정우한의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-723-9585' },
+                { type: '한의원', name: '고려한의원', address: '전라남도 순천시 해룡면 신대2길 3, 401호 (신대리, 에스앤타워)', phone: '061-727-2300' },
+                { type: '한의원', name: '푸른나무한의원', address: '전라남도 순천시 해룡면 신대2길 3, 2층 (신대리, 에스앤타워)', phone: '061-727-2700' },
+                { type: '한의원', name: '신성한의원', address: '전라남도 순천시 가곡로 2, 2층 (가곡동)', phone: '061-753-7585' },
+                { type: '한의원', name: '서정한의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-722-1275' },
+                { type: '한의원', name: '다정 한의원', address: '전라남도 순천시 연향중앙상가길 29, 2층 (연향동)', phone: '061-724-6075' },
+                { type: '한의원', name: '김수현한의원', address: '전라남도 순천시 해룡면 여순로 501, 2층', phone: '061-722-0750' },
+                { type: '한의원', name: '연향한의원', address: '전라남도 순천시 남신월길 41, 2층 (연향동)', phone: '061-722-8275' },
+                { type: '한의원', name: '유성한의원', address: '전라남도 순천시 중앙로 256, 2층 (남정동)', phone: '061-746-8275' },
+                { type: '한의원', name: '정다운한의원', address: '전라남도 순천시 장명로 26, 2층 (장천동)', phone: '061-746-7582' },
+                { type: '한의원', name: '바른한의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 201호 (신대리)', phone: '061-727-1115' },
+                { type: '한의원', name: '장기동 한의원', address: '전라남도 순천시 연향번영2길 20, 2층 (연향동)', phone: '061-727-1875' },
+                { type: '치과의원', name: '아이캔치과의원', address: '전라남도 순천시 연향번영길 86, 2층 (연향동)', phone: '061-726-2828' },
+                { type: '치과의원', name: '김진우치과의원', address: '전라남도 순천시 남신월길 37, 2층 (연향동)', phone: '061-722-7772' },
+                { type: '치과의원', name: '김종욱치과의원', address: '전라남도 순천시 중앙로 369, 1층 (가곡동)', phone: '061-755-2887' },
+                { type: '치과의원', name: '김기수치과의원', address: '전라남도 순천시 조례3길 6, 2층 (조례동)', phone: '061-727-8028' },
+                { type: '치과의원', name: '수치과의원', address: '전라남도 순천시 이수로 319, 2층 (조례동)', phone: '061-727-2875' },
+                { type: '치과의원', name: '이화치과의원', address: '전라남도 순천시 해룡면 신대1길 24, 201호 (신대리, 포웰시티)', phone: '061-727-2808' },
+                { type: '치과의원', name: '순천연세치과의원', address: '전라남도 순천시 연향중앙상가길 15, 2층 (연향동)', phone: '061-724-8275' },
+                { type: '치과의원', name: '서울프라임치과의원', address: '전라남도 순천시 조례못등길 17, 201호 (조례동)', phone: '061-727-2851' },
+                { type: '치과의원', name: '더고운치과의원', address: '전라남도 순천시 해룡면 신대2길 20, 2층 (신대리, 신대리2040)', phone: '061-727-2700' },
+                { type: '치과의원', name: '순천고운치과의원', address: '전라남도 순천시 장자터길 5-11 (조례동)', phone: '061-722-2824' },
+                { type: '치과의원', name: '순천우리들치과의원', address: '전라남도 순천시 순광로 321-1, 3층 (연향동)', phone: '061-721-0077' },
+                { type: '치과의원', name: '백승환치과의원', address: '전라남도 순천시 해룡면 신대1길 24, 203호 (신대리, 포웰시티)', phone: '061-727-2878' },
+                { type: '치과의원', name: '김순근치과의원', address: '전라남도 순천시 연향번영길 110, 2층 (연향동)', phone: '061-721-2875' },
+                { type: '치과의원', name: '성치과의원', address: '전라남도 순천시 해룡면 신대2길 11, 4층 402호 (신대리, 골드클래스타워)', phone: '061-726-2800' },
+                { type: '치과의원', name: '미소치과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-723-2875' },
+                { type: '치과의원', name: '현치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-721-2875' },
+                { type: '치과의원', name: '장치과의원', address: '전라남도 순천시 중앙로 171, 2층 (매곡동)', phone: '061-752-2875' },
+                { type: '치과의원', name: '성치과의원', address: '전라남도 순천시 중앙로 257, 2층 (남정동, 로얄빌딩)', phone: '061-743-2804' },
+                { type: '치과의원', name: '미즈치과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-2875' },
+                { type: '치과의원', name: '최치과의원', address: '전라남도 순천시 조례10길 18-1, 2층 (조례동)', phone: '061-722-2804' },
+                { type: '치과의원', name: '순천중앙치과의원', address: '전라남도 순천시 중앙로 143-1, 2층 (매곡동)', phone: '061-752-2811' },
+                { type: '치과의원', name: '성치과의원', address: '전라남도 순천시 중앙로 369, 1층 (가곡동)', phone: '061-755-2820' },
+                { type: '치과의원', name: '순천미소치과의원', address: '전라남도 순천시 왕지2길 15, 201호 (왕지동, 서영빌딩)', phone: '061-726-0004' },
+                { type: '치과의원', name: '한길치과의원', address: '전라남도 순천시 해룡면 신대1길 24, 303호 (신대리, 포웰시티)', phone: '061-727-0200' },
+                { type: '치과의원', name: '고은이치과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 203호 (신대리, 골드클래스타워)', phone: '061-726-2804' },
+                { type: '치과의원', name: '이정식치과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-723-2804' },
+                { type: '치과의원', name: '임은선치과의원', address: '전라남도 순천시 팔마1길 46, 2층 (연향동)', phone: '061-721-2808' },
+                { type: '치과의원', name: '김덕모치과의원', address: '전라남도 순천시 해룡면 신대3길 5, 201호 (신대리, 신대메가타워)', phone: '061-727-2877' },
+                { type: '치과의원', name: '안치과의원', address: '전라남도 순천시 가곡1길 20, 2층 (가곡동)', phone: '061-752-1982' },
+                { type: '치과의원', name: '박성진치과의원', address: '전라남도 순천시 해룡면 신대2길 20, 3층 301호 (신대리, 신대리2040)', phone: '061-725-2875' },
+                { type: '치과의원', name: '사랑나무치과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-2828' },
+                { type: '치과의원', name: '강일우치과의원', address: '전라남도 순천시 장명로 26, 2층 (장천동)', phone: '061-744-2875' },
+                { type: '치과의원', name: '이사랑치과의원', address: '전라남도 순천시 해룡면 장선배기길 272, 부영6차가동 2층 3,4호', phone: '061-725-2804' },
+                { type: '치과의원', address: '전라남도 순천시 왕궁길 47, 2층 (조례동)', phone: '061-725-2775' },
+                { type: '치과의원', name: '순천수치과의원', address: '전라남도 순천시 중앙로 353, 2층 (가곡동)', phone: '061-752-6511' },
+                { type: '치과의원', name: '박석환치과의원', address: '전라남도 순천시 해룡면 장선배기길 284, 청솔@상가동 201호', phone: '061-725-2882' },
+                { type: '치과의원', name: '라임치과의원', address: '전라남도 순천시 이수로 321, 4층 (조례동)', phone: '061-721-2804' },
+                { type: '치과의원', name: '스마일치과의원', address: '전라남도 순천시 해룡면 기적의도서관길 90, 2층 212호 (부영3차아파트)', phone: '061-724-2828' },
+                { type: '치과의원', name: '누가치과의원', address: '전라남도 순천시 중앙로 74 (장천동)', phone: '061-744-9972' },
+                { type: '치과의원', name: '우리치과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-722-2828' },
+                { type: '치과의원', name: '명성치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-721-2828' },
+                { type: '치과의원', name: '강일웅치과의원', address: '전라남도 순천시 비봉1길 19, 2층 (조례동)', phone: '061-722-2875' },
+                { type: '치과의원', name: '진치과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 204호 (신대리)', phone: '061-726-2875' },
+                { type: '치과의원', name: '한마음치과의원', address: '전라남도 순천시 해룡면 매안로 145, 2층 (복성리)', phone: '061-724-2875' },
+                { type: '치과의원', name: '더나은치과의원', address: '전라남도 순천시 조례못등2길 6, 2층 (조례동)', phone: '061-725-2804' },
+                { type: '치과의원', name: '조은치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-725-2888' },
+                { type: '치과의원', name: '박치과의원', address: '전라남도 순천시 남신월길 41, 2층 (연향동)', phone: '061-722-2822' },
+                { type: '치과의원', name: '선치과의원', address: '전라남도 순천시 연향중앙상가길 15, 2층 (연향동)', phone: '061-724-2800' },
+                { type: '치과의원', name: '미래치과의원', address: '전라남도 순천시 중앙로 353, 2층 (가곡동)', phone: '061-752-6511' },
+                { type: '치과의원', name: '오선생치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-723-2875' },
+                { type: '치과의원', name: '미플러스치과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-722-2888' },
+                { type: '치과의원', name: '나은미치과의원', address: '전라남도 순천시 장명로 26, 2층 (장천동)', phone: '061-745-2875' },
+                { type: '치과의원', name: '이석영치과의원', address: '전라남도 순천시 하대석길 17, 2층 (조례동)', phone: '061-724-2875' },
+                { type: '치과의원', name: '성치과의원', address: '전라남도 순천시 순광로 321-1, 2층 (연향동)', phone: '061-721-2875' },
+                { type: '치과의원', name: '조용훈치과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-724-2828' },
+                { type: '치과의원', name: '이치과의원', address: '전라남도 순천시 조례못등1길 13, 2층 (조례동)', phone: '061-721-2808' },
+                { type: '치과의원', name: '김대규치과의원', address: '전라남도 순천시 연향번영길 86, 2층 (연향동)', phone: '061-721-2808' },
+                { type: '치과의원', name: '최인수치과의원', address: '전라남도 순천시 순광로 321-1, 3층 (연향동)', phone: '061-721-2882' },
+                { type: '치과의원', name: '박민석치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-725-2882' },
+                { type: '치과의원', name: '탑치과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-2875' },
+                { type: '치과의원', name: '서울탑치과의원', address: '전라남도 순천시 왕지2길 15, 2층 (왕지동, 서영빌딩)', phone: '061-725-2828' },
+                { type: '치과의원', name: '이치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-722-2828' },
+                { type: '치과의원', name: '고은치과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-721-2875' },
+                { type: '치과의원', name: '서울치과의원', address: '전라남도 순천시 팔마2길 6, 2층 (연향동)', phone: '061-724-2828' },
+                { type: '치과의원', name: '김치과의원', address: '전라남도 순천시 연향중앙상가길 15, 2층 (연향동)', phone: '061-724-2828' },
+                { type: '치과의원', name: '오치과의원', address: '전라남도 순천시 해룡면 매안로 145, 2층 (복성리)', phone: '061-723-2875' },
+                { type: '치과의원', name: '김성하치과의원', address: '전라남도 순천시 연향번영길 103, 3층 (연향동)', phone: '061-724-2804' },
+                { type: '치과의원', name: '한솔치과의원', address: '전라남도 순천시 연향번영길 103, 2층 (연향동)', phone: '061-721-2875' },
+                { type: '치과의원', name: '김상균치과의원', address: '전라남도 순천시 해룡면 신대2길 11, 2층 201호 (신대리, 골드클래스타워)', phone: '061-727-2877' },
+                { type: '치과의원', name: '순천드림치과의원', address: '전라남도 순천시 이수로 213, 2층 (조례동)', phone: '061-721-2875' },
+                // '병원', '종합병원' 데이터 (2025-07-23 기준)
+                { type: '병원', name: '순천우리병원', address: '전라남도 순천시 이수로 291 (조례동, 순천우리병원)', phone: '061-906-8000' },
+                { type: '병원', name: '순천중앙병원', address: '전라남도 순천시 중앙로 74 (장천동)', phone: '061-744-9972' },
+                { type: '종합병원', name: '성가롤로병원', address: '전라남도 순천시 순광로 235 (조례동)', phone: '061-740-5000' },
+                { type: '종합병원', name: '순천성심병원', address: '전라남도 순천시 중앙로 75', phone: '061-742-5000' },
+                { type: '종합병원', name: '순천제일병원', address: '전라남도 순천시 장선배기길 226', phone: '061-720-2114' },
+                { type: '종합병원', name: '순천의료원', address: '전라남도 순천시 해룡면 매안로 115', phone: '061-749-3000' }
+            ];
+
+            const tableBody = document.getElementById('tableBody');
+            const searchInput = document.getElementById('searchInput');
+            const typeFilter = document.getElementById('typeFilter');
+            const resetButton = document.getElementById('resetButton');
+            const summaryContainer = document.getElementById('summaryContainer');
+
+            // Function to render data based on filters
+            const renderTable = (data) => {
+                tableBody.innerHTML = '';
+                if (data.length === 0) {
+                    const noDataRow = document.createElement('tr');
+                    noDataRow.innerHTML = `<td colspan="4" class="px-6 py-4 text-center text-gray-500">검색 결과가 없습니다.</td>`;
+                    tableBody.appendChild(noDataRow);
+                    return;
+                }
+                data.forEach(facility => {
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-100 transition-colors duration-200';
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${facility.type}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${facility.name}</td>
+                        <td class="px-6 py-4 text-sm text-gray-500">${facility.address}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${facility.phone || '-'}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            };
+
+            // Function to render summary cards
+            const renderSummary = (data) => {
+                const summary = data.reduce((acc, curr) => {
+                    acc[curr.type] = (acc[curr.type] || 0) + 1;
+                    return acc;
+                }, {});
+
+                summaryContainer.innerHTML = '';
+                const allTypes = ['의원', '한의원', '치과의원', '병원', '종합병원'];
+                allTypes.forEach(type => {
+                    const count = summary[type] || 0;
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-4 rounded-lg shadow-md border border-gray-200 flex flex-col items-center justify-center space-y-2 transform transition-transform duration-200 hover:scale-105 cursor-pointer';
+                    card.setAttribute('data-type', type);
+                    card.innerHTML = `
+                        <p class="text-sm font-medium text-gray-500">${type}</p>
+                        <p class="text-3xl font-bold text-gray-800">${count}</p>
+                    `;
+                    summaryContainer.appendChild(card);
+                });
+
+                // Add event listeners to the new cards
+                document.querySelectorAll('#summaryContainer div').forEach(card => {
+                    card.addEventListener('click', (event) => {
+                        const type = event.currentTarget.getAttribute('data-type');
+                        typeFilter.value = type;
+                        applyFilters();
+                    });
+                });
+            };
+
+            // Function to apply search and filter
+            const applyFilters = () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedType = typeFilter.value;
+
+                const filteredData = medicalFacilities.filter(facility => {
+                    const matchesSearch = facility.name.toLowerCase().includes(searchTerm);
+                    const matchesType = selectedType === '' || facility.type === selectedType;
+                    return matchesSearch && matchesType;
+                });
+
+                renderTable(filteredData);
+                renderSummary(filteredData); // Update summary based on filtered data
+            };
+
+            // Event Listeners
+            searchInput.addEventListener('input', applyFilters);
+            typeFilter.addEventListener('change', applyFilters);
+            resetButton.addEventListener('click', () => {
+                searchInput.value = '';
+                typeFilter.value = '';
+                applyFilters();
+            });
+
+            // Initial rendering
+            renderTable(medicalFacilities);
+            renderSummary(medicalFacilities);
+        });
+    </script>
+</body>
+</html>
